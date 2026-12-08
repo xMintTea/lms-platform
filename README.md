@@ -1,5 +1,7 @@
 # 🎓 Mints — Современная образовательная платформа (Enterprise LMS)
 
+[Live Demo](https://xminttea.github.io/lms-platform/)
+
 [![Production CI Pipeline](https://github.com/xMintTea/lms-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/ci.yml)
 [![API Integration & Frontend Build](https://github.com/xMintTea/lms-platform/actions/workflows/e2e-smoke.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/e2e-smoke.yml)
 [![Infrastructure & Security Audit](https://github.com/xMintTea/lms-platform/actions/workflows/infra-security.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/infra-security.yml)
