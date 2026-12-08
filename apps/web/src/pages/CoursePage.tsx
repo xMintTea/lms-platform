@@ -8,7 +8,7 @@ import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 
 export function CoursePage() {
-  const { courseId } = useParams({ from: "/course/$courseId" });
+    const { courseId } = useParams({ from: "/course/$courseId/" });
   const trpc = useTRPC();
   const { data, isLoading } = useQuery(trpc.courses.byId.queryOptions({ id: courseId }));
 

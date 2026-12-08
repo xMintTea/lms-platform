@@ -18,14 +18,14 @@ const course = data?.course;
   const [submissionText, setSubmissionText] = useState("");
   const [file, setFile] = useState<File | null>(null);
 
-if (isLoading) return <div className="p-8 text-gray-500">Loading assignment...</div>;
+if (isLoading) return <div className="p-8 text-gray-500">Загрузка задания...</div>;
 
   if (!assignment || !course) {
     return (
       <div className="max-w-4xl mx-auto text-center py-12">
-        <h2 className="text-2xl font-semibold mb-2">Assignment not found</h2>
+        <h2 className="text-2xl font-semibold mb-2">Задание не найдено</h2>
         <Link to="/" className="text-blue-600 hover:underline">
-          Return to Dashboard
+          Вернуться к дэшборду
         </Link>
       </div>
     );
@@ -41,7 +41,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading assignment...</
   };
 
   const handleSubmit = () => {
-    alert("Assignment submitted successfully!");
+    alert("Задание успешно отправлено!");
   };
 
   return (
@@ -66,7 +66,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading assignment...</
           {assignment.submitted ? (
             <Badge className="bg-green-100 text-green-800">
               <CheckCircle2 size={16} className="mr-1" />
-              Submitted
+              Отправленно
             </Badge>
           ) : (
             <Badge variant={isOverdue ? "destructive" : "outline"}>

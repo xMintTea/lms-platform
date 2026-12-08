@@ -10,19 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as AnnouncementsRouteImport } from './routes/announcements'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as GradesRouteImport } from './routes/grades'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as TeacherRouteImport } from './routes/teacher'
-import { Route as CourseCourseIdRouteImport } from './routes/course.$courseId'
 import { Route as DemoBetterAuthRouteImport } from './routes/demo/better-auth'
 import { Route as DemoDrizzleRouteImport } from './routes/demo/drizzle'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
 import { Route as DemoTrpcTodoRouteImport } from './routes/demo/trpc-todo'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as CourseCourseIdIndexRouteImport } from './routes/course.$courseId.index'
 import { Route as CourseCourseIdChatRouteImport } from './routes/course.$courseId.chat'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
@@ -34,11 +33,6 @@ import { Route as CourseCourseIdVideoVideoIdRouteImport } from './routes/course.
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnnouncementsRoute = AnnouncementsRouteImport.update({
@@ -71,11 +65,6 @@ const TeacherRoute = TeacherRouteImport.update({
   path: '/teacher',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CourseCourseIdRoute = CourseCourseIdRouteImport.update({
-  id: '/course/$courseId',
-  path: '/course/$courseId',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DemoBetterAuthRoute = DemoBetterAuthRouteImport.update({
   id: '/demo/better-auth',
   path: '/demo/better-auth',
@@ -101,10 +90,15 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CourseCourseIdIndexRoute = CourseCourseIdIndexRouteImport.update({
+  id: '/course/$courseId/',
+  path: '/course/$courseId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CourseCourseIdChatRoute = CourseCourseIdChatRouteImport.update({
-  id: '/chat',
-  path: '/chat',
-  getParentRoute: () => CourseCourseIdRoute,
+  id: '/course/$courseId/chat',
+  path: '/course/$courseId/chat',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   id: '/demo/form/address',
@@ -118,39 +112,37 @@ const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
 } as any)
 const CourseCourseIdAssignmentAssignmentIdRoute =
   CourseCourseIdAssignmentAssignmentIdRouteImport.update({
-    id: '/assignment/$assignmentId',
-    path: '/assignment/$assignmentId',
-    getParentRoute: () => CourseCourseIdRoute,
+    id: '/course/$courseId/assignment/$assignmentId',
+    path: '/course/$courseId/assignment/$assignmentId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const CourseCourseIdQuizQuizIdRoute =
   CourseCourseIdQuizQuizIdRouteImport.update({
-    id: '/quiz/$quizId',
-    path: '/quiz/$quizId',
-    getParentRoute: () => CourseCourseIdRoute,
+    id: '/course/$courseId/quiz/$quizId',
+    path: '/course/$courseId/quiz/$quizId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const CourseCourseIdResourceResourceIdRoute =
   CourseCourseIdResourceResourceIdRouteImport.update({
-    id: '/resource/$resourceId',
-    path: '/resource/$resourceId',
-    getParentRoute: () => CourseCourseIdRoute,
+    id: '/course/$courseId/resource/$resourceId',
+    path: '/course/$courseId/resource/$resourceId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const CourseCourseIdVideoVideoIdRoute =
   CourseCourseIdVideoVideoIdRouteImport.update({
-    id: '/video/$videoId',
-    path: '/video/$videoId',
-    getParentRoute: () => CourseCourseIdRoute,
+    id: '/course/$courseId/video/$videoId',
+    path: '/course/$courseId/video/$videoId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/announcements': typeof AnnouncementsRoute
   '/courses': typeof CoursesRoute
   '/grades': typeof GradesRoute
   '/profile': typeof ProfileRoute
   '/schedule': typeof ScheduleRoute
   '/teacher': typeof TeacherRoute
-  '/course/$courseId': typeof CourseCourseIdRouteWithChildren
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -159,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/course/$courseId/chat': typeof CourseCourseIdChatRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/course/$courseId/': typeof CourseCourseIdIndexRoute
   '/course/$courseId/assignment/$assignmentId': typeof CourseCourseIdAssignmentAssignmentIdRoute
   '/course/$courseId/quiz/$quizId': typeof CourseCourseIdQuizQuizIdRoute
   '/course/$courseId/resource/$resourceId': typeof CourseCourseIdResourceResourceIdRoute
@@ -166,14 +159,12 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/announcements': typeof AnnouncementsRoute
   '/courses': typeof CoursesRoute
   '/grades': typeof GradesRoute
   '/profile': typeof ProfileRoute
   '/schedule': typeof ScheduleRoute
   '/teacher': typeof TeacherRoute
-  '/course/$courseId': typeof CourseCourseIdRouteWithChildren
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -182,6 +173,7 @@ export interface FileRoutesByTo {
   '/course/$courseId/chat': typeof CourseCourseIdChatRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/course/$courseId': typeof CourseCourseIdIndexRoute
   '/course/$courseId/assignment/$assignmentId': typeof CourseCourseIdAssignmentAssignmentIdRoute
   '/course/$courseId/quiz/$quizId': typeof CourseCourseIdQuizQuizIdRoute
   '/course/$courseId/resource/$resourceId': typeof CourseCourseIdResourceResourceIdRoute
@@ -190,14 +182,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/announcements': typeof AnnouncementsRoute
   '/courses': typeof CoursesRoute
   '/grades': typeof GradesRoute
   '/profile': typeof ProfileRoute
   '/schedule': typeof ScheduleRoute
   '/teacher': typeof TeacherRoute
-  '/course/$courseId': typeof CourseCourseIdRouteWithChildren
   '/demo/better-auth': typeof DemoBetterAuthRoute
   '/demo/drizzle': typeof DemoDrizzleRoute
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
@@ -206,6 +196,7 @@ export interface FileRoutesById {
   '/course/$courseId/chat': typeof CourseCourseIdChatRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
+  '/course/$courseId/': typeof CourseCourseIdIndexRoute
   '/course/$courseId/assignment/$assignmentId': typeof CourseCourseIdAssignmentAssignmentIdRoute
   '/course/$courseId/quiz/$quizId': typeof CourseCourseIdQuizQuizIdRoute
   '/course/$courseId/resource/$resourceId': typeof CourseCourseIdResourceResourceIdRoute
@@ -215,14 +206,12 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
     | '/announcements'
     | '/courses'
     | '/grades'
     | '/profile'
     | '/schedule'
     | '/teacher'
-    | '/course/$courseId'
     | '/demo/better-auth'
     | '/demo/drizzle'
     | '/demo/tanstack-query'
@@ -231,6 +220,7 @@ export interface FileRouteTypes {
     | '/course/$courseId/chat'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/course/$courseId/'
     | '/course/$courseId/assignment/$assignmentId'
     | '/course/$courseId/quiz/$quizId'
     | '/course/$courseId/resource/$resourceId'
@@ -238,14 +228,12 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
     | '/announcements'
     | '/courses'
     | '/grades'
     | '/profile'
     | '/schedule'
     | '/teacher'
-    | '/course/$courseId'
     | '/demo/better-auth'
     | '/demo/drizzle'
     | '/demo/tanstack-query'
@@ -254,6 +242,7 @@ export interface FileRouteTypes {
     | '/course/$courseId/chat'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/course/$courseId'
     | '/course/$courseId/assignment/$assignmentId'
     | '/course/$courseId/quiz/$quizId'
     | '/course/$courseId/resource/$resourceId'
@@ -261,14 +250,12 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/about'
     | '/announcements'
     | '/courses'
     | '/grades'
     | '/profile'
     | '/schedule'
     | '/teacher'
-    | '/course/$courseId'
     | '/demo/better-auth'
     | '/demo/drizzle'
     | '/demo/tanstack-query'
@@ -277,6 +264,7 @@ export interface FileRouteTypes {
     | '/course/$courseId/chat'
     | '/demo/form/address'
     | '/demo/form/simple'
+    | '/course/$courseId/'
     | '/course/$courseId/assignment/$assignmentId'
     | '/course/$courseId/quiz/$quizId'
     | '/course/$courseId/resource/$resourceId'
@@ -285,21 +273,25 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
   AnnouncementsRoute: typeof AnnouncementsRoute
   CoursesRoute: typeof CoursesRoute
   GradesRoute: typeof GradesRoute
   ProfileRoute: typeof ProfileRoute
   ScheduleRoute: typeof ScheduleRoute
   TeacherRoute: typeof TeacherRoute
-  CourseCourseIdRoute: typeof CourseCourseIdRouteWithChildren
   DemoBetterAuthRoute: typeof DemoBetterAuthRoute
   DemoDrizzleRoute: typeof DemoDrizzleRoute
   DemoTanstackQueryRoute: typeof DemoTanstackQueryRoute
   DemoTrpcTodoRoute: typeof DemoTrpcTodoRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  CourseCourseIdChatRoute: typeof CourseCourseIdChatRoute
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
+  CourseCourseIdIndexRoute: typeof CourseCourseIdIndexRoute
+  CourseCourseIdAssignmentAssignmentIdRoute: typeof CourseCourseIdAssignmentAssignmentIdRoute
+  CourseCourseIdQuizQuizIdRoute: typeof CourseCourseIdQuizQuizIdRoute
+  CourseCourseIdResourceResourceIdRoute: typeof CourseCourseIdResourceResourceIdRoute
+  CourseCourseIdVideoVideoIdRoute: typeof CourseCourseIdVideoVideoIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -309,13 +301,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/announcements': {
@@ -360,13 +345,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeacherRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/course/$courseId': {
-      id: '/course/$courseId'
-      path: '/course/$courseId'
-      fullPath: '/course/$courseId'
-      preLoaderRoute: typeof CourseCourseIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/demo/better-auth': {
       id: '/demo/better-auth'
       path: '/demo/better-auth'
@@ -402,12 +380,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/course/$courseId/': {
+      id: '/course/$courseId/'
+      path: '/course/$courseId'
+      fullPath: '/course/$courseId/'
+      preLoaderRoute: typeof CourseCourseIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/course/$courseId/chat': {
       id: '/course/$courseId/chat'
-      path: '/chat'
+      path: '/course/$courseId/chat'
       fullPath: '/course/$courseId/chat'
       preLoaderRoute: typeof CourseCourseIdChatRouteImport
-      parentRoute: typeof CourseCourseIdRoute
+      parentRoute: typeof rootRouteImport
     }
     '/demo/form/address': {
       id: '/demo/form/address'
@@ -425,73 +410,57 @@ declare module '@tanstack/react-router' {
     }
     '/course/$courseId/assignment/$assignmentId': {
       id: '/course/$courseId/assignment/$assignmentId'
-      path: '/assignment/$assignmentId'
+      path: '/course/$courseId/assignment/$assignmentId'
       fullPath: '/course/$courseId/assignment/$assignmentId'
       preLoaderRoute: typeof CourseCourseIdAssignmentAssignmentIdRouteImport
-      parentRoute: typeof CourseCourseIdRoute
+      parentRoute: typeof rootRouteImport
     }
     '/course/$courseId/quiz/$quizId': {
       id: '/course/$courseId/quiz/$quizId'
-      path: '/quiz/$quizId'
+      path: '/course/$courseId/quiz/$quizId'
       fullPath: '/course/$courseId/quiz/$quizId'
       preLoaderRoute: typeof CourseCourseIdQuizQuizIdRouteImport
-      parentRoute: typeof CourseCourseIdRoute
+      parentRoute: typeof rootRouteImport
     }
     '/course/$courseId/resource/$resourceId': {
       id: '/course/$courseId/resource/$resourceId'
-      path: '/resource/$resourceId'
+      path: '/course/$courseId/resource/$resourceId'
       fullPath: '/course/$courseId/resource/$resourceId'
       preLoaderRoute: typeof CourseCourseIdResourceResourceIdRouteImport
-      parentRoute: typeof CourseCourseIdRoute
+      parentRoute: typeof rootRouteImport
     }
     '/course/$courseId/video/$videoId': {
       id: '/course/$courseId/video/$videoId'
-      path: '/video/$videoId'
+      path: '/course/$courseId/video/$videoId'
       fullPath: '/course/$courseId/video/$videoId'
       preLoaderRoute: typeof CourseCourseIdVideoVideoIdRouteImport
-      parentRoute: typeof CourseCourseIdRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface CourseCourseIdRouteChildren {
-  CourseCourseIdChatRoute: typeof CourseCourseIdChatRoute
-  CourseCourseIdAssignmentAssignmentIdRoute: typeof CourseCourseIdAssignmentAssignmentIdRoute
-  CourseCourseIdQuizQuizIdRoute: typeof CourseCourseIdQuizQuizIdRoute
-  CourseCourseIdResourceResourceIdRoute: typeof CourseCourseIdResourceResourceIdRoute
-  CourseCourseIdVideoVideoIdRoute: typeof CourseCourseIdVideoVideoIdRoute
-}
-
-const CourseCourseIdRouteChildren: CourseCourseIdRouteChildren = {
-  CourseCourseIdChatRoute: CourseCourseIdChatRoute,
-  CourseCourseIdAssignmentAssignmentIdRoute:
-    CourseCourseIdAssignmentAssignmentIdRoute,
-  CourseCourseIdQuizQuizIdRoute: CourseCourseIdQuizQuizIdRoute,
-  CourseCourseIdResourceResourceIdRoute: CourseCourseIdResourceResourceIdRoute,
-  CourseCourseIdVideoVideoIdRoute: CourseCourseIdVideoVideoIdRoute,
-}
-
-const CourseCourseIdRouteWithChildren = CourseCourseIdRoute._addFileChildren(
-  CourseCourseIdRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
   AnnouncementsRoute: AnnouncementsRoute,
   CoursesRoute: CoursesRoute,
   GradesRoute: GradesRoute,
   ProfileRoute: ProfileRoute,
   ScheduleRoute: ScheduleRoute,
   TeacherRoute: TeacherRoute,
-  CourseCourseIdRoute: CourseCourseIdRouteWithChildren,
   DemoBetterAuthRoute: DemoBetterAuthRoute,
   DemoDrizzleRoute: DemoDrizzleRoute,
   DemoTanstackQueryRoute: DemoTanstackQueryRoute,
   DemoTrpcTodoRoute: DemoTrpcTodoRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  CourseCourseIdChatRoute: CourseCourseIdChatRoute,
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
+  CourseCourseIdIndexRoute: CourseCourseIdIndexRoute,
+  CourseCourseIdAssignmentAssignmentIdRoute:
+    CourseCourseIdAssignmentAssignmentIdRoute,
+  CourseCourseIdQuizQuizIdRoute: CourseCourseIdQuizQuizIdRoute,
+  CourseCourseIdResourceResourceIdRoute: CourseCourseIdResourceResourceIdRoute,
+  CourseCourseIdVideoVideoIdRoute: CourseCourseIdVideoVideoIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

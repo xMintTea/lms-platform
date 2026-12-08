@@ -151,8 +151,8 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
       {/* Header */}
       <div className="mb-6 flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-3xl font-semibold mb-1">Announcements</h1>
-          <p className="text-gray-500">University news, events, and important notices</p>
+          <h1 className="text-3xl font-semibold mb-1">Уведомления</h1>
+          <p className="text-gray-500">Новости и уведомления вуза</p>
         </div>
         <div className="flex items-center gap-1.5 text-sm text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-full">
           <Bell size={15} />
@@ -168,7 +168,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search announcements…"
+            placeholder="Искать…"
             className="w-full pl-9 pr-8 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-400"
           />
           {search && (
@@ -225,7 +225,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
       {filtered.length === 0 && (
         <div className="bg-white rounded-lg shadow-sm flex flex-col items-center py-20 text-gray-400">
           <Bell size={48} className="mb-4 opacity-30" />
-          <p>No announcements match your search</p>
+          <p>Нет подходящий новостей</p>
         </div>
       )}
     </div>

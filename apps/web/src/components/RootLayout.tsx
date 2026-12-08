@@ -8,20 +8,20 @@ export function RootLayout() {
 
   const navGroups = [
     {
-      label: "Student",
+      label: "Студент",
       items: [
-        { path: "/", icon: Home, label: "Dashboard" },
-        { path: "/courses", icon: Search, label: "Course Catalog" },
-        { path: "/announcements", icon: Bell, label: "Announcements" },
-        { path: "/schedule", icon: Calendar, label: "Schedule" },
-        { path: "/grades", icon: Award, label: "Grades" },
-        { path: "/profile", icon: User, label: "Profile" },
+        { path: "/", icon: Home, label: "Дэшборд" },
+        { path: "/courses", icon: Search, label: "Каталог Курсов" },
+        { path: "/announcements", icon: Bell, label: "Уведомления" },
+        { path: "/schedule", icon: Calendar, label: "Расписание" },
+        { path: "/grades", icon: Award, label: "Оценки" },
+        { path: "/profile", icon: User, label: "Профиль" },
       ]
     },
     {
-      label: "Teaching",
+      label: "Преподаватель",
       items: [
-        { path: "/teacher", icon: GraduationCap, label: "Teacher View" },
+        { path: "/teacher", icon: GraduationCap, label: "Вид для преподавателя" },
       ]
     }
   ];
@@ -53,7 +53,7 @@ export function RootLayout() {
             </Link>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-600 hidden sm:block">Welcome, Alex!</span>
+            <span className="text-sm text-gray-600 hidden sm:block">Здравствуйте, Алексей!</span>
             <img
               src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80"
               alt="Profile"
