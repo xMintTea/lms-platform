@@ -1,0 +1,48 @@
+name: API Integration & Frontend Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  api-smoke-tests:
+    name: API Gateway & BetterAuth Smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Start Hono API Server & Run HTTP Assertions
+        run: |
+          pnpm --filter api dev &
+          SERVER_PID=$!
+          sleep 3
+          curl --fail http://localhost:4000/health
+          curl --fail "http://localhost:4000/trpc/courses.list"
+          kill $SERVER_PID
+
+  web-production-build:
+    name: TanStack Start SSR Build
+    needs: [api-smoke-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - name: Install workspace dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Run Biome Linter & Formatter Check
+        run: pnpm --filter web exec biome check src/routes/
+      - name: Build Production Bundle
+        run: pnpm --filter web build
