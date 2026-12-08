@@ -49,8 +49,6 @@ function completionRate(student: Student, courseId?: string) {
   return Math.round((acts.filter(a => a.completed).length / acts.length) * 100);
 }
 
-// ─── Student detail panel ─────────────────────────────────────────────────────
-
 function StudentDetail({
   student,
   courses,
@@ -80,7 +78,6 @@ function StudentDetail({
 
   return (
     <div className="max-w-5xl mx-auto">
-      {/* Back */}
       <button
         onClick={onBack}
         className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-6"
@@ -89,7 +86,6 @@ function StudentDetail({
         Back to Students
       </button>
 
-      {/* Student header */}
       <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
         <div className="flex items-start gap-5 flex-wrap">
           <img
@@ -118,7 +114,6 @@ function StudentDetail({
           </div>
         </div>
 
-        {/* Summary stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-200">
           <div className="text-center">
             <p className={`text-2xl font-semibold ${overallAvg !== null ? gradeColor(overallAvg) : 'text-gray-400'}`}>
@@ -143,7 +138,6 @@ function StudentDetail({
         </div>
       </div>
 
-      {/* Course filter tabs */}
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         <button
           onClick={() => setActiveCourse('all')}
@@ -166,7 +160,6 @@ function StudentDetail({
         ))}
       </div>
 
-      {/* Tab bar */}
       <div className="flex border-b border-gray-200 mb-6 bg-white rounded-t-lg shadow-sm overflow-hidden">
         {(['grades', 'activities'] as const).map(tab => (
           <button
@@ -183,7 +176,6 @@ function StudentDetail({
         ))}
       </div>
 
-      {/* Grades tab */}
       {activeTab === 'grades' && (
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           {filteredGrades.length === 0 ? (
@@ -281,7 +273,6 @@ function StudentDetail({
         </div>
       )}
 
-      {/* Activities tab */}
       {activeTab === 'activities' && (
         <div className="bg-white rounded-lg shadow-sm overflow-hidden">
           {filteredActivities.length === 0 ? (
@@ -346,8 +337,6 @@ function StudentDetail({
     </div>
   );
 }
-
-// ─── Students overview table ──────────────────────────────────────────────────
 
 function StudentsOverview({
   filtered,
@@ -459,21 +448,20 @@ function StudentsOverview({
   );
 }
 
-// ─── Main TeacherPage ─────────────────────────────────────────────────────────
-
 export function TeacherPage() {
   const trpc = useTRPC();
   const { data, isLoading } = useQuery(trpc.teacher.dashboard.queryOptions());
-  if (isLoading || !data) return <div className="p-8 text-gray-500">Loading dashboard...</div>;
-  const { students, courses, studentGroups } = data;
 
   const [view, setView] = useState<View>('overview');
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
 
-  // Filters
   const [groupFilter, setGroupFilter] = useState<string>('all');
   const [courseFilter, setCourseFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
+
+  const students = data?.students ?? [];
+  const courses = data?.courses ?? [];
+  const studentGroups = data?.studentGroups ?? [];
 
   const filtered = useMemo(() => {
     return students.filter(s => {
@@ -487,7 +475,6 @@ export function TeacherPage() {
     });
   }, [students, groupFilter, courseFilter, search]);
 
-  // Aggregates for stat cards
   const totalStudents = filtered.length;
   const avgGrade = useMemo(() => {
     const avgs = filtered.map(s => studentAvgGrade(s)).filter(v => v !== null) as number[];
@@ -512,6 +499,8 @@ export function TeacherPage() {
     setSelectedStudent(null);
   };
 
+  if (isLoading || !data) return <div className="p-8 text-gray-500">Loading dashboard...</div>;
+
   if (view === 'student' && selectedStudent) {
     return (
       <div className="max-w-7xl mx-auto">
@@ -526,13 +515,11 @@ export function TeacherPage() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      {/* Page header */}
       <div className="mb-6">
         <h1 className="text-3xl font-semibold mb-1">Teacher Dashboard</h1>
         <p className="text-gray-500">Monitor student progress, grades, and activity completion</p>
       </div>
 
-      {/* Stat cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div className="bg-white rounded-lg shadow-sm p-5 flex items-center gap-4">
           <div className="bg-blue-100 p-3 rounded-lg shrink-0">
@@ -576,11 +563,9 @@ export function TeacherPage() {
         </div>
       </div>
 
-      {/* Filters row */}
       <div className="bg-white rounded-lg shadow-sm p-4 mb-5 flex flex-wrap items-center gap-3">
         <Filter size={18} className="text-gray-400 shrink-0" />
 
-        {/* Search */}
         <div className="relative flex-1 min-w-[180px]">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
           <input
@@ -597,7 +582,6 @@ export function TeacherPage() {
           )}
         </div>
 
-        {/* Group filter */}
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm text-gray-500 shrink-0">Group:</span>
           {['all', ...studentGroups].map(g => (
@@ -615,10 +599,8 @@ export function TeacherPage() {
           ))}
         </div>
 
-        {/* Divider */}
         <div className="h-6 w-px bg-gray-200 hidden sm:block" />
 
-        {/* Course filter */}
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-sm text-gray-500 shrink-0">Course:</span>
           <button
@@ -643,14 +625,12 @@ export function TeacherPage() {
         </div>
       </div>
 
-      {/* Results count */}
       <p className="text-sm text-gray-500 mb-3">
         Showing {filtered.length} of {students.length} students
         {groupFilter !== 'all' && <span className="ml-1">in <strong>{groupFilter}</strong></span>}
         {courseFilter !== 'all' && <span className="ml-1">enrolled in <strong>{courses.find(c => c.id === courseFilter)?.code}</strong></span>}
       </p>
 
-      {/* Students table */}
       <StudentsOverview
         filtered={filtered}
         courses={courses}

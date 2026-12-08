@@ -46,10 +46,10 @@ export function RootLayout() {
               {sidebarOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
             <Link to="/" className="flex items-center gap-2">
-              <div className="bg-blue-600 text-white p-2 rounded-lg">
+              <div className="bg-green-600 text-white p-2 rounded-lg">
                 <BookOpen size={24} />
               </div>
-              <span className="font-semibold text-xl">EduLearn</span>
+              <span className="font-semibold text-xl">Mints</span>
             </Link>
           </div>
           <div className="flex items-center gap-4">
