@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: 22
           cache: 'pnpm'
+      - name: Generate workspace lockfile
+        run: pnpm install --lockfile-only
       - name: Audit critical CVEs
         run: pnpm audit --audit-level=critical
 
