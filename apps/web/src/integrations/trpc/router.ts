@@ -1,0 +1,1 @@
+export type { AppRouter as TRPCRouter } from '../../../../api/src/routers'
