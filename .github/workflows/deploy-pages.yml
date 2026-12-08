@@ -34,14 +34,25 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
         run: pnpm --dir apps/web build
-      - name: Copy index.html to 404.html for SPA client routing
-        run: cp apps/web/dist/client/index.html apps/web/dist/client/404.html || cp apps/web/.output/public/index.html apps/web/.output/public/404.html
+      - name: Prepare SPA entrypoints (index.html & 404.html)
+        id: prep
+        run: |
+          if [ -d "apps/web/.output/public" ]; then
+            OUT_DIR="apps/web/.output/public"
+          else
+            OUT_DIR="apps/web/dist/client"
+          fi
+          echo "out_dir=$OUT_DIR" >> $GITHUB_OUTPUT
+          if [ -f "$OUT_DIR/_shell.html" ]; then
+            cp "$OUT_DIR/_shell.html" "$OUT_DIR/index.html"
+          fi
+          cp "$OUT_DIR/index.html" "$OUT_DIR/404.html"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/web/.output/public
+          path: ${{ steps.prep.outputs.out_dir }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
