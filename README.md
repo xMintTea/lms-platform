@@ -1,12 +1,9 @@
 # 🎓 Mints — Современная образовательная платформа (Enterprise LMS)
 
-![CI TypeCheck](https://shields.io)
-![CI E2E](https://shields.io)
-![CI Infra](https://shields.io)
-![TypeScript](https://shields.io)
-![Hono](https://shields.io)
-![TanStack](https://shields.io)
-![Drizzle](https://shields.io)
+[![Production CI Pipeline](https://github.com/xMintTea/lms-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/ci.yml)
+[![API Integration & Frontend Build](https://github.com/xMintTea/lms-platform/actions/workflows/e2e-smoke.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/e2e-smoke.yml)
+[![Infrastructure & Security Audit](https://github.com/xMintTea/lms-platform/actions/workflows/infra-security.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/infra-security.yml)
+
 
 **Mints** — высокопроизводительная система управления обучением (LMS), спроектированная как лёгкая, быстрая и отказоустойчивая альтернатива монолитным решениям (Moodle) для организаций СПО и вузов.
 
