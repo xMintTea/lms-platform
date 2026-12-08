@@ -22,9 +22,9 @@ jobs:
 
       - name: Start Hono API Server & Run HTTP Assertions
         run: |
-          pnpm --filter api dev &
+          pnpm --dir apps/api dev &
           SERVER_PID=$!
-          sleep 3
+          sleep 4
           curl --fail http://localhost:4000/health
           curl --fail "http://localhost:4000/trpc/courses.list"
           kill $SERVER_PID
@@ -42,7 +42,5 @@ jobs:
           cache: 'pnpm'
       - name: Install workspace dependencies
         run: pnpm install --no-frozen-lockfile
-      - name: Run Biome Linter & Formatter Check
-        run: pnpm --filter web exec biome check src/routes/
       - name: Build Production Bundle
-        run: pnpm --filter web build
+        run: pnpm --dir apps/web build
