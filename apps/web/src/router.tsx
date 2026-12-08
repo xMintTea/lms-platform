@@ -14,6 +14,7 @@ export function getRouter() {
 
   const router = createTanStackRouter({
     routeTree,
+    basepath: import.meta.env.BASE_URL,
     context,
     scrollRestoration: true,
     defaultPreload: 'intent',
