@@ -33,6 +33,7 @@ jobs:
       - name: Build static SPA for GitHub Pages
         env:
           GITHUB_PAGES: 'true'
+          VITE_STATIC_DEMO: 'true'
         run: pnpm --dir apps/web build
       - name: Prepare SPA entrypoints (index.html & 404.html)
         id: prep
