@@ -3,7 +3,7 @@
 [![Production CI Pipeline](https://github.com/xMintTea/lms-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/ci.yml)
 [![API Integration & Frontend Build](https://github.com/xMintTea/lms-platform/actions/workflows/e2e-smoke.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/e2e-smoke.yml)
 [![Infrastructure & Security Audit](https://github.com/xMintTea/lms-platform/actions/workflows/infra-security.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/infra-security.yml)
-
+[![Deploy Static Demo to GitHub Pages](https://github.com/xMintTea/lms-platform/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/xMintTea/lms-platform/actions/workflows/deploy-pages.yml)
 
 **Mints** — высокопроизводительная система управления обучением (LMS), спроектированная как лёгкая, быстрая и отказоустойчивая альтернатива монолитным решениям (Moodle) для организаций СПО и вузов.
 
