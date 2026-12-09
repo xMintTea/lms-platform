@@ -81,7 +81,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Загрузка зад
             <div>
               <p className="text-sm text-gray-500">Due Date</p>
               <p className="font-medium">
-                {new Date(assignment.dueDate).toLocaleDateString('en-US', {
+                {new Date(assignment.dueDate).toLocaleDateString('ru-RU', {
                   month: 'long',
                   day: 'numeric',
                   year: 'numeric'

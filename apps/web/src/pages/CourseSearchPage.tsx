@@ -43,11 +43,11 @@ function CourseCard({ course, onEnroll }: { course: CatalogCourse; onEnroll: (id
         </span>
         {course.alreadyEnrolled && (
           <span className="absolute top-3 right-3 bg-green-500 text-white text-xs px-2 py-1 rounded-full flex items-center gap-1">
-            <CheckCircle2 size={12} /> Enrolled
+            <CheckCircle2 size={12} /> Вы записаны
           </span>
         )}
         {isFull && !course.alreadyEnrolled && (
-          <span className="absolute top-3 right-3 bg-red-500 text-white text-xs px-2 py-1 rounded-full">Full</span>
+          <span className="absolute top-3 right-3 bg-red-500 text-white text-xs px-2 py-1 rounded-full">Полный</span>
         )}
       </div>
 
@@ -60,7 +60,7 @@ function CourseCard({ course, onEnroll }: { course: CatalogCourse; onEnroll: (id
 
         <div className="mt-3 space-y-1.5">
           <div className="flex items-center justify-between text-xs text-gray-500">
-            <span className="flex items-center gap-1"><Users size={12} /> {course.enrolled}/{course.capacity} enrolled</span>
+            <span className="flex items-center gap-1"><Users size={12} /> {course.enrolled}/{course.capacity} записано</span>
             <span className="flex items-center gap-1"><BookOpen size={12} /> {course.credits} credits</span>
           </div>
           <Progress value={capacityPct} className={`h-1.5 ${capacityPct > 80 ? '[&>div]:bg-orange-400' : '[&>div]:bg-blue-400'}`} />
@@ -85,7 +85,7 @@ function CourseCard({ course, onEnroll }: { course: CatalogCourse; onEnroll: (id
               className="flex-1"
             >
               <Button variant="outline" size="sm" className="w-full gap-1">
-                Open Course <ChevronRight size={14} />
+                Открыть курс <ChevronRight size={14} />
               </Button>
             </Link>
           ) : (
@@ -95,7 +95,7 @@ function CourseCard({ course, onEnroll }: { course: CatalogCourse; onEnroll: (id
               disabled={isFull}
               onClick={() => onEnroll(course.id)}
             >
-              {isFull ? "Course Full" : "Enroll"}
+              {isFull ? "Курс заполнен" : "Записаться"}
             </Button>
           )}
         </div>
@@ -159,23 +159,23 @@ export function CourseSearchPage() {
     <div className="max-w-7xl mx-auto">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-3xl font-semibold mb-1">Course Catalog</h1>
-        <p className="text-gray-500">Browse and enroll in courses for Spring 2026</p>
+        <h1 className="text-3xl font-semibold mb-1">Каталог курсов</h1>
+        <p className="text-gray-500">Просмотривайте и записывайтесь на курсы    </p>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-lg shadow-sm p-4 flex items-center gap-3">
           <div className="bg-blue-100 p-2 rounded-lg"><BookOpen size={20} className="text-blue-600" /></div>
-          <div><p className="text-xl font-semibold">{catalogCourses.length}</p><p className="text-xs text-gray-500">Total Courses</p></div>
+          <div><p className="text-xl font-semibold">{catalogCourses.length}</p><p className="text-xs text-gray-500">Всего курсов</p></div>
         </div>
         <div className="bg-white rounded-lg shadow-sm p-4 flex items-center gap-3">
           <div className="bg-green-100 p-2 rounded-lg"><CheckCircle2 size={20} className="text-green-600" /></div>
-          <div><p className="text-xl font-semibold">{enrolledCount}</p><p className="text-xs text-gray-500">Enrolled</p></div>
+          <div><p className="text-xl font-semibold">{enrolledCount}</p><p className="text-xs text-gray-500">Записанных</p></div>
         </div>
         <div className="bg-white rounded-lg shadow-sm p-4 flex items-center gap-3">
           <div className="bg-purple-100 p-2 rounded-lg"><Star size={20} className="text-purple-600" /></div>
-          <div><p className="text-xl font-semibold">{catalogCourses.length - enrolledCount}</p><p className="text-xs text-gray-500">Available</p></div>
+          <div><p className="text-xl font-semibold">{catalogCourses.length - enrolledCount}</p><p className="text-xs text-gray-500">Доступно</p></div>
         </div>
       </div>
 
@@ -189,7 +189,7 @@ export function CourseSearchPage() {
               type="text"
               value={search}
               onChange={e => setSearch(e.target.value)}
-              placeholder="Search courses, instructors, topics…"
+              placeholder="Поиск курсов, преподавателей и тем…"
               className="w-full pl-9 pr-8 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-400"
             />
             {search && (
@@ -207,9 +207,9 @@ export function CourseSearchPage() {
               onChange={e => setSortBy(e.target.value as typeof sortBy)}
               className="text-sm border border-gray-200 rounded-lg px-3 py-2.5 focus:outline-none focus:border-blue-400"
             >
-              <option value="rating">Sort: Top Rated</option>
-              <option value="enrolled">Sort: Most Popular</option>
-              <option value="name">Sort: A–Z</option>
+              <option value="rating">Сортировать: Оценки</option>
+              <option value="enrolled">Сортировать: Популярность</option>
+              <option value="name">Сортировать: А–Я</option>
             </select>
           </div>
 
@@ -221,7 +221,7 @@ export function CourseSearchPage() {
               onChange={e => setShowAvailable(e.target.checked)}
               className="rounded"
             />
-            Available only
+            Только доступные
           </label>
         </div>
 
@@ -233,7 +233,7 @@ export function CourseSearchPage() {
               selectedCategory === "all" ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            All Categories
+            Все категории
           </button>
           {courseCategories.map(cat => (
             <button
@@ -275,7 +275,7 @@ export function CourseSearchPage() {
       {enrolledToast && (
         <div className="fixed bottom-6 right-6 bg-green-600 text-white px-5 py-3 rounded-lg shadow-lg flex items-center gap-2 z-50 animate-in slide-in-from-bottom-4">
           <CheckCircle2 size={18} />
-          <span>Successfully enrolled in <strong>{enrolledToast}</strong>!</span>
+          <span>Вы успешно записались в <strong>{enrolledToast}</strong>!</span>
         </div>
       )}
     </div>

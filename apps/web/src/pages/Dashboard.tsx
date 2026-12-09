@@ -11,8 +11,8 @@ export function Dashboard() {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-semibold mb-2">My Courses</h1>
-        <p className="text-gray-600">Continue learning and track your progress</p>
+        <h1 className="text-3xl font-semibold mb-2">Мои курсы</h1>
+        <p className="text-gray-600">Продолжайте учиться и следите за своим прогрессом</p>
       </div>
 
       {/* Course Grid */}
@@ -52,13 +52,13 @@ export function Dashboard() {
 
               <div className="flex items-center gap-2 text-sm text-gray-500 mb-2">
                 <Users size={16} />
-                <span>{course.enrolled} students enrolled</span>
+                <span>{course.enrolled} студентов записано</span>
               </div>
 
               {/* Progress */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-600">Progress</span>
+                  <span className="text-gray-600">Прогресс</span>
                   <span className="font-medium">{course.progress}%</span>
                 </div>
                 <Progress value={course.progress} className="h-2" />
@@ -77,7 +77,7 @@ export function Dashboard() {
             </div>
             <div>
               <p className="text-2xl font-semibold">{courses.length}</p>
-              <p className="text-gray-600 text-sm">Enrolled Courses</p>
+              <p className="text-gray-600 text-sm">Записанных курсов</p>
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ export function Dashboard() {
             </div>
             <div>
               <p className="text-2xl font-semibold">12</p>
-              <p className="text-gray-600 text-sm">Hours This Week</p>
+              <p className="text-gray-600 text-sm">Часов в эту неделю</p>
             </div>
           </div>
         </div>
@@ -101,7 +101,7 @@ export function Dashboard() {
             </div>
             <div>
               <p className="text-2xl font-semibold">3</p>
-              <p className="text-gray-600 text-sm">Upcoming Deadlines</p>
+              <p className="text-gray-600 text-sm">Предстоящие дедлайны</p>
             </div>
           </div>
         </div>

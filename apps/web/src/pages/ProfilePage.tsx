@@ -30,8 +30,8 @@ const { userProfile, courses, grades, userFiles } = data;
   return (
     <div className="max-w-5xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-semibold mb-2">Profile</h1>
-        <p className="text-gray-600">Manage your account information and view your academic progress</p>
+        <h1 className="text-3xl font-semibold mb-2">Профиль</h1>
+        <p className="text-gray-600">Управляйте данными своего аккаунта и просматривайте свою успеваемость</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -56,11 +56,11 @@ const { userProfile, courses, grades, userFiles } = data;
               </div>
               <div className="flex items-center gap-3 text-gray-700">
                 <GraduationCap size={18} className="text-gray-400" />
-                <span className="text-sm">Student ID: {userProfile.studentId}</span>
+                <span className="text-sm">ID студента: {userProfile.studentId}</span>
               </div>
               <div className="flex items-center gap-3 text-gray-700">
                 <Award size={18} className="text-gray-400" />
-                <span className="text-sm">GPA: {userProfile.gpa}</span>
+                <span className="text-sm">Средний балл: {userProfile.gpa}</span>
               </div>
             </div>
           </div>
@@ -69,13 +69,13 @@ const { userProfile, courses, grades, userFiles } = data;
         {/* Academic Stats */}
         <div className="lg:col-span-2">
           <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
-            <h3 className="font-semibold text-lg mb-4">Academic Overview</h3>
+            <h3 className="font-semibold text-lg mb-4">Академический обзор</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-blue-50 rounded-lg p-4">
                 <div className="flex items-center gap-3 mb-2">
                   <BookOpen className="text-blue-600" size={24} />
-                  <span className="text-sm text-gray-600">Enrolled Courses</span>
+                  <span className="text-sm text-gray-600">Зачисленные курсы</span>
                 </div>
                 <p className="text-3xl font-semibold text-blue-700">{totalCourses}</p>
               </div>
@@ -83,7 +83,7 @@ const { userProfile, courses, grades, userFiles } = data;
               <div className="bg-green-50 rounded-lg p-4">
                 <div className="flex items-center gap-3 mb-2">
                   <Award className="text-green-600" size={24} />
-                  <span className="text-sm text-gray-600">Current GPA</span>
+                  <span className="text-sm text-gray-600">Текущий средний балл</span>
                 </div>
                 <p className="text-3xl font-semibold text-green-700">{userProfile.gpa}</p>
               </div>
@@ -91,11 +91,11 @@ const { userProfile, courses, grades, userFiles } = data;
 
             <div className="mt-6">
               <div className="flex justify-between text-sm mb-2">
-                <span className="text-gray-600">Overall Activity Completion</span>
+                <span className="text-gray-600">Общее завершение активности</span>
                 <span className="font-medium">{completedActivities}/{totalActivities}</span>
               </div>
               <Progress value={activityProgress} className="h-3" />
-              <p className="text-sm text-gray-500 mt-1">{activityProgress.toFixed(0)}% completed</p>
+              <p className="text-sm text-gray-500 mt-1">{activityProgress.toFixed(0)}% завершено</p>
             </div>
           </div>
 
@@ -117,14 +117,14 @@ const { userProfile, courses, grades, userFiles } = data;
 
           {/* Recent Grades */}
           <div className="bg-white rounded-lg shadow-sm p-6 mt-6">
-            <h3 className="font-semibold text-lg mb-4">Recent Grades</h3>
+            <h3 className="font-semibold text-lg mb-4">Последние оценки</h3>
             <div className="space-y-3">
               {grades.map((courseGrade) => (
                 <div key={courseGrade.courseId} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                   <div>
                     <p className="font-medium">{courseGrade.courseName}</p>
                     <p className="text-sm text-gray-500">
-                      {courseGrade.assignments.length} assignments graded
+                      {courseGrade.assignments.length} задания оценены
                     </p>
                   </div>
                   <div className="text-right">
@@ -132,7 +132,7 @@ const { userProfile, courses, grades, userFiles } = data;
                       {courseGrade.finalGrade.toFixed(1)}%
                     </p>
                     <p className="text-xs text-gray-500">
-                      {courseGrade.finalGrade >= 90 ? 'A' : courseGrade.finalGrade >= 80 ? 'B' : courseGrade.finalGrade >= 70 ? 'C' : 'D'}
+                      {courseGrade.finalGrade >= 90 ? '5' : courseGrade.finalGrade >= 80 ? '4' : courseGrade.finalGrade >= 70 ? '3' : '2'}
                     </p>
                   </div>
                 </div>
@@ -145,7 +145,7 @@ const { userProfile, courses, grades, userFiles } = data;
       {/* My Files */}
       <div className="mt-6 bg-white rounded-lg shadow-sm p-6">
         <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-          <h3 className="font-semibold text-lg">My Files</h3>
+          <h3 className="font-semibold text-lg">Мои файлы</h3>
           <div className="flex items-center gap-2 flex-wrap">
             {/* Search */}
             <div className="relative">
@@ -154,7 +154,7 @@ const { userProfile, courses, grades, userFiles } = data;
                 type="text"
                 value={fileSearch}
                 onChange={e => setFileSearch(e.target.value)}
-                placeholder="Search files…"
+                placeholder="Поиск файлы…"
                 className="pl-8 pr-7 py-1.5 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400 w-40"
               />
               {fileSearch && (
@@ -208,7 +208,7 @@ const { userProfile, courses, grades, userFiles } = data;
                       <div className="flex items-center gap-2 text-xs text-gray-400 mt-0.5">
                         <span>{file.size}</span>
                         <span>·</span>
-                        <span>{new Date(file.uploadedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                        <span>{new Date(file.uploadedAt).toLocaleDateString("ru-RU", { month: "short", day: "numeric", year: "numeric" })}</span>
                         {course && (
                           <>
                             <span>·</span>
@@ -228,11 +228,11 @@ const { userProfile, courses, grades, userFiles } = data;
         })()}
 
         <div className="mt-4 pt-4 border-t border-gray-100 text-sm text-gray-500">
-          {userFiles.length} files · {(userFiles.reduce((s, f) => {
+          {userFiles.length} файлов · {(userFiles.reduce((s, f) => {
             const num = parseFloat(f.size);
             const unit = f.size.includes("MB") ? 1024 : 1;
             return s + num * unit;
-          }, 0) / 1024).toFixed(1)} MB used
+          }, 0) / 1024).toFixed(1)} MB использовано
         </div>
       </div>
     </div>

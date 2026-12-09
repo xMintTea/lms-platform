@@ -81,7 +81,7 @@ function AnnouncementCard({ ann }: { ann: Announcement }) {
           onClick={() => setExpanded(!expanded)}
           className="flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-800 font-medium"
         >
-          {expanded ? <><ChevronUp size={16} /> Hide details</> : <><ChevronDown size={16} /> Read more</>}
+          {expanded ? <><ChevronUp size={16} /> Спрятать детали</> : <><ChevronDown size={16} /> Читать больше</>}
         </button>
 
         {expanded && (
@@ -156,7 +156,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
         </div>
         <div className="flex items-center gap-1.5 text-sm text-orange-600 bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-full">
           <Bell size={15} />
-          <span>{announcements.filter(a => a.pinned).length} pinned</span>
+          <span>{announcements.filter(a => a.pinned).length} закреплено</span>
         </div>
       </div>
 
@@ -184,7 +184,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
               activeCategory === "all" ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            All
+            Всё
           </button>
           {Object.entries(categoryConfig).map(([key, cfg]) => (
             <button
@@ -204,7 +204,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
       {pinned.length > 0 && (
         <div className="mb-6">
           <h2 className="text-sm font-semibold text-orange-600 uppercase tracking-wide mb-3 flex items-center gap-1.5">
-            <Pin size={14} /> Pinned
+            <Pin size={14} /> ЗАКРЕПЛЕНО
           </h2>
           <div className="space-y-4">
             {pinned.map(a => <AnnouncementCard key={a.id} ann={a} />)}
@@ -215,7 +215,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading announcements..
       {/* Recent */}
       {regular.length > 0 && (
         <div>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Recent</h2>
+          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">Недавно</h2>
           <div className="space-y-4">
             {regular.map(a => <AnnouncementCard key={a.id} ann={a} />)}
           </div>

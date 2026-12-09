@@ -110,7 +110,7 @@ function StudentDetail({
           </div>
           <div className="text-right shrink-0">
             <p className="text-3xl font-semibold text-blue-600">{student.gpa}</p>
-            <p className="text-sm text-gray-500">GPA</p>
+            <p className="text-sm text-gray-500">Средний балл</p>
           </div>
         </div>
 
@@ -119,21 +119,21 @@ function StudentDetail({
             <p className={`text-2xl font-semibold ${overallAvg !== null ? gradeColor(overallAvg) : 'text-gray-400'}`}>
               {overallAvg !== null ? `${overallAvg}%` : '—'}
             </p>
-            <p className="text-xs text-gray-500">Avg Grade</p>
+            <p className="text-xs text-gray-500">Средняя оценка</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-semibold text-purple-600">{overallCompletion}%</p>
-            <p className="text-xs text-gray-500">Activities Done</p>
+            <p className="text-xs text-gray-500">Выполненные задания</p>
           </div>
           <div className="text-center">
             <p className="text-2xl font-semibold text-gray-700">{submittedCount}</p>
-            <p className="text-xs text-gray-500">Submissions</p>
+            <p className="text-xs text-gray-500">Задания</p>
           </div>
           <div className="text-center">
             <p className={`text-2xl font-semibold ${ungradedCount > 0 ? 'text-orange-500' : 'text-gray-400'}`}>
               {ungradedCount}
             </p>
-            <p className="text-xs text-gray-500">Awaiting Grade</p>
+            <p className="text-xs text-gray-500">Ожидает оценки</p>
           </div>
         </div>
       </div>
@@ -171,7 +171,7 @@ function StudentDetail({
                 : 'text-gray-500 hover:text-gray-800'
             }`}
           >
-            {tab === 'grades' ? 'Grades & Submissions' : 'Activity Completion'}
+            {tab === 'grades' ? 'Оценки & Подача' : 'Завершение задания'}
           </button>
         ))}
       </div>
@@ -188,12 +188,12 @@ function StudentDetail({
               <table className="w-full">
                 <thead>
                   <tr className="bg-gray-50 border-b border-gray-200">
-                    <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Assignment</th>
-                    <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Course</th>
-                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Status</th>
-                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Submitted</th>
-                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Grade</th>
-                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Percentage</th>
+                    <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Задание</th>
+                    <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Курс</th>
+                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Статус</th>
+                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Отправленно</th>
+                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Оценка</th>
+                    <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Процент</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
@@ -225,16 +225,16 @@ function StudentDetail({
                         </td>
                         <td className="px-6 py-4 text-center">
                           {!g.submitted ? (
-                            <Badge variant="outline" className="text-gray-500">Not submitted</Badge>
+                            <Badge variant="outline" className="text-gray-500">Не отправлено</Badge>
                           ) : g.grade === null ? (
-                            <Badge className="bg-orange-100 text-orange-700 border-orange-200">Needs grading</Badge>
+                            <Badge className="bg-orange-100 text-orange-700 border-orange-200">Ожидает оценки</Badge>
                           ) : (
-                            <Badge className="bg-green-100 text-green-700 border-green-200">Graded</Badge>
+                            <Badge className="bg-green-100 text-green-700 border-green-200">Оценено</Badge>
                           )}
                         </td>
                         <td className="px-6 py-4 text-center text-sm text-gray-500">
                           {g.submittedAt
-                            ? new Date(g.submittedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                            ? new Date(g.submittedAt).toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' })
                             : '—'}
                         </td>
                         <td className="px-6 py-4 text-center">
@@ -320,7 +320,7 @@ function StudentDetail({
                       <div className="text-right shrink-0 w-28">
                         {act.completed && act.completedAt ? (
                           <p className="text-xs text-gray-400">
-                            {new Date(act.completedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                            {new Date(act.completedAt).toLocaleDateString('ru-RU', { month: 'short', day: 'numeric' })}
                           </p>
                         ) : !act.completed ? (
                           <span className="text-xs text-gray-400">Not done</span>
@@ -364,13 +364,13 @@ function StudentsOverview({
         <table className="w-full">
           <thead>
             <tr className="bg-gray-50 border-b border-gray-200">
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Student</th>
-              <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Group</th>
-              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Courses</th>
-              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Avg Grade</th>
-              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Completion</th>
-              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Pending</th>
-              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">GPA</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Студентов</th>
+              <th className="text-left px-6 py-3 text-sm font-medium text-gray-600">Группа</th>
+              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">курсы</th>
+              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Средняя оценка</th>
+              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Завершённость</th>
+              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Ожидает</th>
+              <th className="text-center px-6 py-3 text-sm font-medium text-gray-600">Средний балл</th>
               <th className="px-6 py-3" />
             </tr>
           </thead>
@@ -516,8 +516,8 @@ export function TeacherPage() {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-semibold mb-1">Teacher Dashboard</h1>
-        <p className="text-gray-500">Monitor student progress, grades, and activity completion</p>
+        <h1 className="text-3xl font-semibold mb-1">Дэшборд учителя</h1>
+        <p className="text-gray-500">Следите за успеваемостью учащихся, их оценками и завершением занятий</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
@@ -527,7 +527,7 @@ export function TeacherPage() {
           </div>
           <div>
             <p className="text-2xl font-semibold">{totalStudents}</p>
-            <p className="text-sm text-gray-500">Students</p>
+            <p className="text-sm text-gray-500">Студентов</p>
           </div>
         </div>
         <div className="bg-white rounded-lg shadow-sm p-5 flex items-center gap-4">
@@ -538,7 +538,7 @@ export function TeacherPage() {
             <p className={`text-2xl font-semibold ${avgGrade !== null ? gradeColor(avgGrade) : 'text-gray-400'}`}>
               {avgGrade !== null ? `${avgGrade}%` : '—'}
             </p>
-            <p className="text-sm text-gray-500">Avg Grade</p>
+            <p className="text-sm text-gray-500">Средний балл</p>
           </div>
         </div>
         <div className="bg-white rounded-lg shadow-sm p-5 flex items-center gap-4">
@@ -549,7 +549,7 @@ export function TeacherPage() {
             <p className={`text-2xl font-semibold ${totalPending > 0 ? 'text-orange-500' : 'text-gray-400'}`}>
               {totalPending}
             </p>
-            <p className="text-sm text-gray-500">Needs Grading</p>
+            <p className="text-sm text-gray-500">Ожидает оценки</p>
           </div>
         </div>
         <div className="bg-white rounded-lg shadow-sm p-5 flex items-center gap-4">
@@ -558,7 +558,7 @@ export function TeacherPage() {
           </div>
           <div>
             <p className="text-2xl font-semibold text-purple-600">{avgCompletion}%</p>
-            <p className="text-sm text-gray-500">Avg Completion</p>
+            <p className="text-sm text-gray-500">Среднее выполнение</p>
           </div>
         </div>
       </div>
@@ -572,7 +572,7 @@ export function TeacherPage() {
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="Search by name or email…"
+            placeholder="Искать по имени или почте…"
             className="w-full pl-9 pr-8 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400"
           />
           {search && (

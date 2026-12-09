@@ -12,8 +12,8 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading grades...</div>
   return (
     <div className="max-w-5xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-3xl font-semibold mb-2">Grades</h1>
-        <p className="text-gray-600">Track your academic performance across all courses</p>
+        <h1 className="text-3xl font-semibold mb-2">Оценки</h1>
+        <p className="text-gray-600">Следите за своей успеваемостью на всех курсах</p>
       </div>
 
       {/* Overall Stats */}
@@ -24,7 +24,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading grades...</div>
               <Award className="text-blue-600" size={24} />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Overall Average</p>
+              <p className="text-sm text-gray-600">Средняя успеваемость</p>
               <p className="text-3xl font-semibold">{overallGPA.toFixed(1)}%</p>
             </div>
           </div>
@@ -36,7 +36,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading grades...</div>
               <TrendingUp className="text-green-600" size={24} />
             </div>
             <div>
-              <p className="text-sm text-gray-600">GPA</p>
+              <p className="text-sm text-gray-600">Средний балл</p>
               <p className="text-3xl font-semibold">3.65</p>
             </div>
           </div>
@@ -54,7 +54,7 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading grades...</div>
                   <p className="text-2xl font-semibold text-blue-600">
                     {courseGrade.finalGrade.toFixed(1)}%
                   </p>
-                  <p className="text-sm text-gray-500">Final Grade</p>
+                  <p className="text-sm text-gray-500">Финальная оценка</p>
                 </div>
               </div>
             </div>
@@ -64,11 +64,11 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading grades...</div>
                 <table className="w-full">
                   <thead>
                     <tr className="border-b border-gray-200">
-                      <th className="text-left py-3 px-4 font-medium text-gray-700">Assignment</th>
-                      <th className="text-center py-3 px-4 font-medium text-gray-700">Grade</th>
-                      <th className="text-center py-3 px-4 font-medium text-gray-700">Max Points</th>
-                      <th className="text-center py-3 px-4 font-medium text-gray-700">Weight</th>
-                      <th className="text-right py-3 px-4 font-medium text-gray-700">Percentage</th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-700">Задание</th>
+                      <th className="text-center py-3 px-4 font-medium text-gray-700">Оценка</th>
+                      <th className="text-center py-3 px-4 font-medium text-gray-700">Максимальный балл</th>
+                      <th className="text-center py-3 px-4 font-medium text-gray-700">Вес</th>
+                      <th className="text-right py-3 px-4 font-medium text-gray-700">Процент</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -114,26 +114,26 @@ if (isLoading) return <div className="p-8 text-gray-500">Loading grades...</div>
 
       {/* Grade Legend */}
       <div className="bg-white rounded-lg shadow-sm p-6 mt-8">
-        <h3 className="font-semibold mb-4">Grading Scale</h3>
+        <h3 className="font-semibold mb-4">Шкала оценок</h3>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="text-center p-3 bg-green-50 rounded-lg">
-            <p className="font-semibold text-green-700">A</p>
+            <p className="font-semibold text-green-700">5+</p>
             <p className="text-sm text-gray-600">90-100%</p>
           </div>
           <div className="text-center p-3 bg-blue-50 rounded-lg">
-            <p className="font-semibold text-blue-700">B</p>
+            <p className="font-semibold text-blue-700">5</p>
             <p className="text-sm text-gray-600">80-89%</p>
           </div>
           <div className="text-center p-3 bg-orange-50 rounded-lg">
-            <p className="font-semibold text-orange-700">C</p>
+            <p className="font-semibold text-orange-700">4</p>
             <p className="text-sm text-gray-600">70-79%</p>
           </div>
           <div className="text-center p-3 bg-red-50 rounded-lg">
-            <p className="font-semibold text-red-700">D</p>
+            <p className="font-semibold text-red-700">3</p>
             <p className="text-sm text-gray-600">60-69%</p>
           </div>
           <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <p className="font-semibold text-gray-700">F</p>
+            <p className="font-semibold text-gray-700">2</p>
             <p className="text-sm text-gray-600">0-59%</p>
           </div>
         </div>

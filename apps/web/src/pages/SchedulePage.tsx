@@ -15,10 +15,10 @@ const courseColors: Record<string, string> = {
 const fallbackColor = "bg-gray-100 border-gray-300 text-gray-800";
 
 const typeLabel: Record<ScheduleEntry["type"], string> = {
-  lecture: "Lecture",
-  seminar: "Seminar",
-  lab: "Lab",
-  practice: "Practice",
+  lecture: "Лекция",
+  seminar: "Семинар",
+  lab: "Лабораторная",
+  practice: "Практика",
 };
 
 const typeDot: Record<ScheduleEntry["type"], string> = {
@@ -122,8 +122,8 @@ export function SchedulePage() {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-6">
-        <h1 className="text-3xl font-semibold mb-1">Schedule</h1>
-        <p className="text-gray-500">View weekly timetables by group or teacher</p>
+        <h1 className="text-3xl font-semibold mb-1">Расписание</h1>
+        <p className="text-gray-500">Просмотреть недельное расписание по группам или преподавателям</p>
       </div>
 
       <div className="bg-white rounded-lg shadow-sm p-5 mb-5">
@@ -134,7 +134,7 @@ export function SchedulePage() {
               mode === "group" ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            <Users size={15} /> Student Group
+            <Users size={15} /> Группы
           </button>
           <button
             onClick={() => handleModeChange("teacher")}
@@ -142,7 +142,7 @@ export function SchedulePage() {
               mode === "teacher" ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
             }`}
           >
-            <GraduationCap size={15} /> Teacher
+            <GraduationCap size={15} /> Преподаватели
           </button>
         </div>
 
@@ -152,7 +152,7 @@ export function SchedulePage() {
             type="text"
             value={searchQuery}
             onChange={e => { setSearchQuery(e.target.value); setSelectedGroup(null); setSelectedTeacher(null); }}
-            placeholder={mode === "group" ? "Search group (e.g. CS-A)…" : "Search teacher name…"}
+            placeholder={mode === "group" ? "Искать группу…" : "Искать преподавателя…"}
             className="w-full pl-9 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-blue-400"
           />
 
@@ -209,10 +209,10 @@ export function SchedulePage() {
                 <ChevronLeft size={20} />
               </button>
               <div className="text-sm font-medium">
-                {weekDates[0].toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                {weekDates[0].toLocaleDateString("ru-RU", { month: "short", day: "numeric" })}
                 {" – "}
-                {weekDates[5].toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-                {weekOffset === 0 && <span className="ml-2 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Current week</span>}
+                {weekDates[5].toLocaleDateString("ru-RU", { month: "short", day: "numeric", year: "numeric" })}
+                {weekOffset === 0 && <span className="ml-2 text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Текущая неделя</span>}
               </div>
               <button
                 onClick={() => setWeekOffset(o => o + 1)}
@@ -227,13 +227,13 @@ export function SchedulePage() {
 
             <div className="flex items-center gap-4 text-sm text-gray-600">
               <span className="font-medium text-gray-900">{activeTarget}</span>
-              <span>{totalWeekLessons} lessons/week</span>
-              <span>{uniqueCourses.length} courses</span>
+              <span>{totalWeekLessons} занятий/неделя</span>
+              <span>{uniqueCourses.length} курсов</span>
               <button
                 onClick={() => setShowSlotInfo(!showSlotInfo)}
                 className="flex items-center gap-1 text-blue-600 hover:text-blue-800"
               >
-                <Clock size={14} /> Lesson times
+                <Clock size={14} /> Учебные часы
               </button>
             </div>
           </div>
@@ -345,7 +345,7 @@ export function SchedulePage() {
                 <div key={day} className="bg-white rounded-lg shadow-sm p-3 text-center">
                   <p className="text-xs text-gray-500 font-medium">{day.slice(0, 3)}</p>
                   <p className="text-xl font-semibold text-gray-800 mt-1">{dayEntries.length}</p>
-                  <p className="text-xs text-gray-400">lessons</p>
+                  <p className="text-xs text-gray-400">занятий</p>
                   {dayEntries.length > 0 && (
                     <div className="flex flex-wrap justify-center gap-1 mt-2">
                       {dayEntries.map(e => (

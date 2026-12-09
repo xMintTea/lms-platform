@@ -93,7 +93,7 @@ const courseResources = data?.courseResources ?? [];
                 <Calendar size={16} className="text-gray-400" />
                 <div>
                   <p className="text-xs text-gray-400">Uploaded</p>
-                  <p>{new Date(resource.uploadedAt).toLocaleDateString('en-US', {
+                  <p>{new Date(resource.uploadedAt).toLocaleDateString('ru-RU', {
                     month: 'short',
                     day: 'numeric',
                     year: 'numeric'

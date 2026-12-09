@@ -7,7 +7,7 @@ import { useState, useRef, useEffect, type KeyboardEvent, type ChangeEvent } fro
 
 const MY_USER = {
   id: "s001",
-  name: "Alex Johnson",
+  name: "Алексей Соколов",
   role: "student" as const,
   avatarUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
 };
@@ -18,7 +18,7 @@ function formatTime(ts: string) {
   const diffDays = Math.floor((now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
   if (diffDays === 0) return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   if (diffDays === 1) return `Yesterday ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString("ru-RU", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 function groupByDate(messages: ChatMessage[]) {
@@ -29,7 +29,7 @@ function groupByDate(messages: ChatMessage[]) {
     const now = new Date();
     const diffDays = Math.floor((now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
     const label = diffDays === 0 ? "Today" : diffDays === 1 ? "Yesterday"
-      : d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+      : d.toLocaleDateString("ru-RU", { weekday: "long", month: "long", day: "numeric" });
     if (label !== lastLabel) {
       groups.push({ label, messages: [] });
       lastLabel = label;
@@ -114,13 +114,13 @@ export function CourseChatPage() {
           </div>
           <div className="flex-1 min-w-0">
             <h1 className="font-semibold text-gray-900">{course.name}</h1>
-            <p className="text-xs text-gray-500">{course.code} · {participants.length} participant{participants.length !== 1 ? "s" : ""}</p>
+            <p className="text-xs text-gray-500">{course.code} · {participants.length} участник{participants.length !== 1 ? "ов" : ""}</p>
           </div>
         </div>
 
         {/* Participants */}
         <div className="flex items-center gap-2 px-5 pb-3 overflow-x-auto">
-          <span className="text-xs text-gray-400 shrink-0">In this chat:</span>
+          <span className="text-xs text-gray-400 shrink-0">В этом чате:</span>
           {participants.map(name => (
             <span key={name} className="shrink-0 text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full whitespace-nowrap">
               {name}
@@ -167,7 +167,7 @@ export function CourseChatPage() {
                                 ? "bg-blue-100 text-blue-700"
                                 : "bg-gray-100 text-gray-500"
                             }`}>
-                              {msg.authorRole}
+                              {msg.authorRole} 
                             </span>
                           </div>
                         )}
@@ -206,7 +206,7 @@ export function CourseChatPage() {
               value={input}
               onChange={handleInput}
               onKeyDown={handleKeyDown}
-              placeholder="Type a message… (Enter to send, Shift+Enter for new line)"
+              placeholder="Введите сообщение… (Enter для отправки, Shift+Enter переход на новую строку)"
               rows={1}
               className="flex-1 resize-none text-sm focus:outline-none bg-transparent leading-relaxed"
               style={{ maxHeight: "160px" }}
@@ -223,7 +223,7 @@ export function CourseChatPage() {
           </div>
         </div>
         <p className="text-xs text-gray-400 mt-2 ml-12">
-          Sending as <strong>{MY_USER.name}</strong>
+          Отправить как <strong>{MY_USER.name}</strong>
         </p>
       </div>
     </div>

@@ -58,7 +58,7 @@ export function CoursePage() {
         className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-6"
       >
         <ChevronLeft size={20} />
-        Back to Dashboard
+        Обратно к дэшборду
       </Link>
 
       {/* Course Header */}
@@ -83,7 +83,7 @@ export function CoursePage() {
           <p className="text-gray-700 mb-4">{course.description}</p>
           <div className="space-y-2 mb-5">
             <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Course Progress</span>
+              <span className="text-gray-600">Прогресс выполнения</span>
               <span className="font-medium">{course.progress}%</span>
             </div>
             <Progress value={course.progress} className="h-2" />
@@ -91,7 +91,7 @@ export function CoursePage() {
           <Link to="/course/$courseId/chat" params={{ courseId }}>
             <Button variant="outline" className="gap-2">
               <MessageSquare size={16} />
-              Course Chat
+              Чат курса
             </Button>
           </Link>
         </div>
@@ -127,7 +127,7 @@ export function CoursePage() {
                       </div>
                       {activity.dueDate && (
                         <p className="text-sm text-gray-500">
-                          Due: {new Date(activity.dueDate).toLocaleDateString('en-US', {
+                          До: {new Date(activity.dueDate).toLocaleDateString('ru-RU', {
                             month: 'long',
                             day: 'numeric',
                             year: 'numeric'
@@ -136,7 +136,7 @@ export function CoursePage() {
                       )}
                       {activity.grade !== undefined && (
                         <p className="text-sm text-green-600 mt-1">
-                          Grade: {activity.grade}%
+                          Оценка: {activity.grade}%
                         </p>
                       )}
                     </div>
